@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Clôture de Caisse Journalière{% endblock title %}
+
+{% block content %}
+    
+    <main style="padding: 20px;">
+        <h1>💰 Clôture de Caisse pour le {{ date_cloture }}</h1>
+
+        <div class="search-box">
+            <form method="POST" action="{{ url_for('cloture_journaliere') }}">
+                <label for="date_cloture">Sélectionner la Date:</label>
+                <input type="date" id="date_cloture" name="date_cloture" value="{{ date_cloture }}" required>
+                <button type="submit" class="button-primary">Afficher la Clôture</button>
+            </form>
+        </div>
+        
+        ...
+        <hr>
+        
+        <div class="rapport-synthèse-container">
+            
+            <div class="indicateur">
+                <h2>Total des Ventes </h2>
+                <p style="font-size: 2.5em; font-weight: bold;">{{ "{:,.0f}".format(grand_total_ventes) }} F CFA</p>
+            </div>
+
+            <div class="paiement-detail-container">
+                <!-- <h2>Détail des Encaissements</h2> -->
+                {% for mode, total in totaux_par_paiement.items() %}
+                    <div class="paiement-box">
+                        <h3>{{ mode }}</h3>
+                        <p style="font-size: 1.8em; font-weight: bold; color: green;">{{ "{:,.0f}".format(total) }} F CFA</p>
+                    </div>
+                {% endfor %}
+                {% if not totaux_par_paiement %}
+                    <p>Aucune transaction enregistrée pour cette date.</p>
+                {% endif %}
+            </div>
+            
+        </div>
+        <hr>
+...
+        
+        <h2>Liste Détaillée des Transactions</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Montant</th>
+                    <th>Mode de Paiement</th>
+                    <th>Vendeur</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions_du_jour %}
+                <tr>
+                    <td>{{ transaction.id }}</td>
+                    <td style="text-align: right;">{{ "{:,.0f}".format(transaction.total_facture) }} F CFA</td>
+                    <td>{{ transaction.mode_paiement }}</td>
+                    <td>{{ transaction.utilisateur }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+{% endblock content %}

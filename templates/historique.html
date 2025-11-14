@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Historique des Transactions{% endblock title %}
+
+{% block content %}
+    
+    <h1>🔍 Historique des Transactions</h1>
+
+    <div class="search-box">
+        <form method="POST" action="{{ url_for('historique_transactions') }}" class="form-recherche">
+            <label>Rechercher par Date:</label>
+            <input type="date" name="date_recherche" value="{{ recherches.date or '' }}">
+            
+            <label>Rechercher par ID:</label>
+            <input type="text" name="id_recherche" placeholder="Ex: 45" value="{{ recherches.id or '' }}" style="width: 80px;">
+            
+            <button type="submit" class="button-primary">Rechercher</button>
+        </form>
+    </div>
+    
+    <h2>Résultats (Dernières transactions / Recherche)</h2>
+    
+    {% if transactions %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date/Heure</th>
+                <th>Vendeur</th>
+                <th>Total Facturé (F CFA)</th>
+                <th>Mode Paiement</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>**{{ transaction.id }}**</td>
+                <td>{{ transaction.date_creation }}</td>
+                <td>{{ transaction.utilisateur }}</td>
+                <td style="text-align: right; font-weight: bold;">{{ "{:,.0f}".format(transaction.total_facture) }}</td>
+                <td>{{ transaction.mode_paiement }}</td>
+                <td style="text-align: center;">
+                    <a href="{{ url_for('detail_transaction', transaction_id=transaction.id) }}" class="button-primary" style="padding: 5px 10px; font-size: 0.8em; width: auto;">Voir Détail</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>Aucune transaction trouvée pour les critères de recherche.</p>
+    {% endif %}
+{% endblock content %}

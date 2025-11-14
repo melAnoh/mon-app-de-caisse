@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion Caisse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_login.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-card-wrapper">
+        
+        <div class="login-card-left">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+            </div>
+            <h2>BONJOUR <br/> Bienvenue sur OLICASH !</h2>
+            <p>
+                Connectez-vous pour accéder à votre tableau de bord et gérer vos opérations financières quotidiennes.
+            </p>
+            <a href="{{ url_for('static', filename='images/Catalogue.pdf') }}" class="view-more-button" target="_blank">En savoir plus</a>
+        </div>
+
+        <div class="login-card-right">
+          
+            <h2>Connexion</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <ul class="flashes">
+                {% for category, message in messages %}
+                  <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+                
+              <div class="login-input-field">
+                <input type="text" id="identifiant" name="identifiant" placeholder="votre identifiant" required>
+                <label for="identifiant">Identifiant</label>
+            </div>
+            
+            <div class="login-input-field">
+                <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="********" required>
+                <label for="mot_de_passe">Mot de passe</label>
+            </div>
+                
+                
+                
+                <button type="submit" class="login-submit-button">Se Connecter</button>
+            </form>
+
+  
+        </div>
+    </div>
+</body>
+</html>

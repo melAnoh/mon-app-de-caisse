@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Rapports de Bénéfices et Coûts{% endblock title %}
+
+{% block content %}
+    
+    <h1>📊 Tableau de Bord Financier</h1>
+
+    <div class="search-box">
+        <form method="POST" action="{{ url_for('rapports_financiers') }}" class="form-recherche">
+            <div class="filter-group"> <label for="mois">Période:</label>
+                <select name="mois" id="mois">
+                    {% for num, nom in mois_noms %}
+                        <option value="{{ num }}" {% if num == mois_selectionne %}selected{% endif %}>{{ nom }}</option>
+                    {% endfor %}
+                </select>
+                <select name="annee" id="annee">
+                    {% for an in annees %}
+                        <option value="{{ an }}" {% if an == annee_selectionnee %}selected{% endif %}>{{ an }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="button-primary">Afficher</button>
+            </div>
+            
+            <div class="action-right">
+                <a href="{{ url_for('enregistrer_depense') }}" class="button-primary button-accent-action " style="background: var(--accent); white-space: nowrap;">
+                    ➕ Nouvelle Dépense
+                </a>
+                <a href="{{  url_for('cloture_journaliere') }}" class="button-primary button-accent-action " style="background: var(--accent); white-space: nowrap;">
+                    💵 Voir la caisse
+                </a>
+            </div>
+        </form>
+    </div>
+    
+    <hr>
+    <h2>Résultats pour {{ mois_selectionne | string | zfill(2) }}/{{ annee_selectionnee }}</h2>
+
+    <div class="indicateurs-container">
+        
+        <div class="indicateur">
+            <h3>Chiffre d'Affaires Brut</h3>
+            <p class="positif">{{ "{:,.0f}".format(indicateurs.total_revenus | default(0)) }} F CFA</p>
+        </div>
+
+        <div class="indicateur">
+            <h3>Total des Dépenses</h3>
+            <p class="negatif">- {{ "{:,.0f}".format(indicateurs.total_depenses) }} F CFA</p>
+        </div>
+        
+        <div class="indicateur">
+            <h3>Bénéfice Brut</h3>
+            <p class="{% if indicateurs.benefice_brut >= 0 %}positif{% else %}negatif{% endif %}">{{ "{:,.0f}".format(indicateurs.benefice_brut) }} F CFA</p>
+        </div>
+        
+        <div class="indicateur">
+            <h3>Taux de Couverture des Coûts</h3>
+            <p class="{% if indicateurs.taux_couverture >= 100 %}positif{% else %}negatif{% endif %}">{{ "{:,.2f}".format(indicateurs.taux_couverture) }} %</p>
+            <small>L'activité couvre-t-elle les factures ?</small>
+        </div>
+    </div>
+    
+    <hr>
+    
+    
+    <div class="report-details-grid">
+        
+        <div class="expense-detail-container">
+            <h2>Détail des Dépenses Enregistrées</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Catégorie</th>
+                        <th>Description</th>
+                        <th>Montant (F CFA)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for depense in indicateurs.details_depenses %}
+                    <tr>
+                        <td>{{ depense.date_depense }}</td>
+                        <td>{{ depense.categorie }}</td>
+                        <td>{{ depense.description }}</td>
+                        <td style="text-align: right; color: var(--primary); font-weight: bold;">- {{ "{:,.0f}".format(depense.montant) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">Aucune dépense enregistrée pour cette période.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="revenue-analysis-container">
+            <h2>Analyse des Revenus par Service</h2>
+            
+            {% set max_revenue = 0 %}
+            {% if indicateurs.details_services|length > 0 %}
+                {% set max_revenue_service = indicateurs.details_services|sort(attribute='total_ventes_service', reverse=true)|first %}
+                {% set max_revenue = max_revenue_service.total_ventes_service | default(0) %}
+            {% endif %}
+
+            <div class="bar-chart-container">
+                {% for service in indicateurs.details_services %}
+                    {% set revenue = service.total_ventes_service | default(0) %}
+                    {% set bar_width = 0 %}
+                    {% if max_revenue > 0 %}
+                        {% set bar_width = (revenue / max_revenue) * 100 %}
+                    {% endif %}
+                    <style> .end{ width: bar_width; }</style>
+                    <div class="bar-item">
+                        <div class="service-name">{{ service.nom_service }}</div>
+                        <div class="bar-wrapper">
+                            <div class="bar-revenue end" ></div>
+                            <div class="bar-value">{{ "{:,.0f}".format(revenue) }} F CFA</div>
+                        </div>
+                    </div>
+                {% else %}
+                    <p>Aucune vente de service enregistrée pour cette période.</p>
+                {% endfor %}
+            </div>
+
+            {% if indicateurs.details_services|length > 0 %}
+            <div class="max-revenue-info">
+                <small>Service le plus rentable : <strong>{{ max_revenue_service.nom_service }}</strong></small>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+{% endblock content %}

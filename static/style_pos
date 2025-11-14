@@ -1,0 +1,84 @@
+.main-content-flex {
+    display: flex;
+    gap: 20px; /* Espace entre le catalogue et le panier */
+    padding: 20px;
+    height: calc(100vh - 80px); /* Ajuster la hauteur pour prendre toute la fenêtre moins le header */
+}
+
+/* Section Catalogue (à gauche) */
+.catalogue {
+    flex: 2; /* Prend 2/3 de l'espace */
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow-y: auto; /* Permet le défilement si le contenu est trop long */
+}
+
+/* Section Panier (à droite) */
+.panier-section {
+    flex: 1; /* Prend 1/3 de l'espace */
+    background: var(--light); /* Fond plus clair pour le différencier */
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column; /* Organise le contenu verticalement */
+}
+
+/* Conteneur de la liste d'articles dans le panier */
+.panier-items {
+    flex-grow: 1; /* Permet à la liste de prendre tout l'espace disponible */
+    overflow-y: auto; /* Permet le défilement de la liste d'articles */
+    margin-bottom: 15px;
+}
+
+/* Tableau du Panier */
+.panier-items table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.panier-items table th, .panier-items table td {
+    padding: 8px 5px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+/* Zone des totaux et du paiement */
+.panier-total-zone {
+    border-top: 2px solid var(--secondary);
+    padding-top: 15px;
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Boutons +/- pour le panier */
+.btn-panier-mod {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 18px;
+    text-align: center;
+    border: 1px solid var(--primary);
+    background-color: white;
+    color: var(--primary);
+    border-radius: 50%;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin: 0 5px;
+}
+
+.btn-panier-mod:hover {
+    background-color: var(--primary);
+    color: white;
+}

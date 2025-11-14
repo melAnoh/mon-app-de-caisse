@@ -1,0 +1,1548 @@
+:root {
+    /* NOUVELLES COULEURS BASÉES SUR LE LOGO */
+    --logo-red: #D32F2F;        /* Rouge vif tiré du logo */
+    --logo-dark: #212121;       /* Noir/Gris très foncé du logo */
+    
+    /* Variables principales de l'application (Communes aux deux thèmes) */
+    --primary: var(--logo-red);
+    --primary-dark: #A52020;
+    --primary-light: #FF6659;
+    --secondary: var(--logo-dark);
+    --accent: #ff9800;
+    
+    /* Couleurs de feedback */
+    --success: #4caf50;
+    --warning: #ffc107;
+    --danger: #d32f2f;
+
+    /* --- COULEURS DU THÈME CLAIR (Par défaut) --- */
+    --body-bg: #f5f5f5;             /* Fond d'écran général clair */
+    --card-bg: #ffffff;             /* Fond des cartes et conteneurs (Blanc) */
+    --card-hover-bg: #f5f5f5;       /* Survol de table/ligne légère */
+    --light: #e0e0e0;               /* Bordures/Séparateurs clairs */
+    --extra-light-gray: #f7f7f7;    /* Fonds d'input clairs */
+    --text-dark: var(--logo-dark);  /* Texte principal foncé */
+    --text-light: #ffffff;
+    
+
+    --light-gray: #e0e0e0;        
+    --border-radius-lg: 10px;
+    --input-shadow-lg: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+    /* Ombres adaptées au clair */
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    --border-radius: 4px;
+}
+
+/* =====================================================================
+ * --- VARIABLES DU THÈME SOMBRE (dark-mode) ---
+ * ===================================================================== */
+:root.dark-mode {
+    /* Couleurs du Thème SOMBRE (Surcharge des variables ci-dessus) */
+    --body-bg: #2e2e2d;
+    --card-bg: #141411;          
+    --card-hover-bg: #2d2d2d;    /* Survol de table/ligne sombre */
+    --light: #3f3f3f;            
+    --extra-light-gray: #4a4a4a; 
+    --text-dark: #e0e0e0;        /* Texte principal clair */
+
+    
+
+    /* Ombres adaptées au sombre */
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--body-bg);
+    min-height: 100vh;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Modern Header */
+.header-menu {
+    background: var(--primary);
+    color: var(--text-light);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+    border-bottom: 1px solid var(--primary-dark);
+}
+
+.header-menu span {
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.header-menu nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.nav-link, .nav-link-manager, .nav-link-danger {
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.nav-link{
+    /* background: rgba(255, 255, 255, 0.2);  */
+    color: var(--text-light);
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.nav-link-manager {
+    background: var(--secondary);
+    color: white;
+}
+
+.nav-link-manager:hover {
+    background: #616161;
+    transform: translateY(-1px);
+}
+
+.nav-link-danger {
+    background: var(--accent);
+    color: white;
+}
+
+.nav-link-danger:hover {
+    background: #f57c00;
+    transform: translateY(-1px);
+}
+
+/* Main Content */
+.page-content-pos {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Profit Analytics Dashboard */
+.profit-dashboard {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.profit-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.profit-stat-card {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    border-top: 4px solid var(--primary);
+}
+
+.profit-stat-card.revenue { border-top-color: var(--success); }
+.profit-stat-card.cost { border-top-color: var(--primary); }
+.profit-stat-card.profit { border-top-color: var(--accent); }
+.profit-stat-card.margin { border-top-color: var(--secondary); }
+
+.profit-stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.profit-stat-label {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Analytics Grid */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.analytics-card {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.analytics-card h3 {
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--light);
+    padding-bottom: 0.5rem;
+}
+
+/* Cost Breakdown */
+.cost-breakdown {
+    list-style: none;
+}
+
+.cost-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--light);
+}
+
+.cost-bar {
+    height: 8px;
+    background: var(--primary);
+    border-radius: 4px;
+    margin-top: 0.25rem;
+}
+
+/* Machine Analytics */
+.machine-stats {
+    list-style: none;
+}
+
+.machine-stat {
+    padding: 1rem;
+    border: 1px solid var(--light);
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    background: var(--card-bg);
+}
+
+.machine-stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.machine-name {
+    font-weight: bold;
+    /*color: var(--secondary);*/
+}
+
+.machine-profit {
+    font-weight: bold;
+    color: var(--success);
+}
+
+.machine-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    /* color: var(--secondary); */
+}
+
+/* Progress Bars */
+.progress-container {
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 10px;
+    margin: 0.5rem 0;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 10px;
+    background: var(--primary);
+}
+
+.progress-bar.good { background: var(--success); }
+.progress-bar.warning { background: var(--warning); }
+.progress-bar.danger { background: var(--primary); }
+
+/* Material Tracking */
+.material-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.material-card {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.consumable-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid var(--light);
+    border-radius: var(--border-radius);
+    margin-bottom: 0.5rem;
+}
+
+.consumable-info {
+    flex: 1;
+}
+
+.consumable-name {
+    font-weight: bold;
+    /* color: var(--secondary); */
+}
+
+.consumable-details {
+    font-size: 0.9rem;
+    /* color: var(--secondary); */
+}
+
+.consumable-alert {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.alert-good { background: #e8f5e8; color: var(--success); }
+.alert-warning { background: #fff3e0; color: var(--warning); }
+.alert-danger { background: #ffebee; color: var(--primary); }
+
+/* Quick Actions */
+.quick-actions {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.quick-action-btn {
+    background: white;
+    border: 2px solid var(--primary);
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.quick-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    background: var(--primary);
+    color: white;
+}
+
+/* Existing styles remain the same below... */
+/* Cards & Containers */
+.catalogue, .panier, .form-box, .liste-box, .indicateur,.analytics-card, .revenue-analysis-container, .profit-stat-card {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    padding: 1.5rem;
+    border: 1px solid var(--light);
+}
+
+.catalogue {
+    overflow-y: auto;
+}
+
+.panier {
+    background: var(--card-bg); /* Utilise la couleur de carte dynamique (blanc en clair, noir en sombre) */
+    color: var(--text-dark); /* Assure la couleur du texte dynamique */
+    border-left: 4px solid var(--primary);
+    height: auto;
+}
+
+/* Grid Layout */
+.grid-container {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+/* Forms */
+.form-box {
+    background: var(--card-bg); /* Utilise le fond dynamique */
+    color: var(--text-dark);
+    margin: 3rem auto;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    
+}
+
+.form-box label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    
+}
+
+.form-box input, .form-box select, .form-box textarea {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--light-gray, #e0e0e0);
+    border-radius: var(--border-radius-lg,12px);
+    background: var(--extra-light-gray, #f7f7f7);
+    box-shadow: var(--input-shadow-lg, 0 5px 15px rgba(0, 0, 0, 0.1));
+    color: var(--text-dark);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+.form-box input:focus, .form-box select:focus, .form-box textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+}
+/* Regroupement des boutons pour l'alignement */
+.button-group {
+    display: flex;
+    justify-content: flex-end; /* Aligne les boutons à droite */
+    gap: 10px; /* Espace entre les boutons */
+    margin-top: 25px; /* Espace au-dessus des boutons */
+}
+
+
+
+/* Buttons */
+.button-primary,.button-secondary, .button-danger, .button-encaisser {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.button-primary {
+    background: var(--primary);
+    color: white;
+}
+.button-secondary {
+    background: var(--secondary);
+    color: white;
+}
+.button-secondary:hover {
+/* Assombrissement au survol */
+background: #616161; /* Assombrissement du secondaire */
+transform: translateY(-2px);
+box-shadow: var(--shadow-lg);
+}
+.button-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.button-danger {
+    background: var(--accent);
+    color: white;
+}
+
+.button-danger:hover {
+    background: #f57c00;
+    transform: translateY(-2px);
+}
+
+.button-encaisser {
+    background: var(--success);
+    color: white;
+}
+
+.button-encaisser:hover {
+    background: #388e3c;
+    transform: translateY(-2px);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+th {
+    background: var(--secondary);
+    color: var(--text-light);
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid var(--light);
+}
+
+td {
+    padding: 1rem;
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--light);
+}
+
+tr:hover {
+    background: var(--card-hover-bg);
+}
+
+/* Status Indicators */
+.status-indicator {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-attente { background: #fff3e0; color: #e65100; }
+.status-termine { background: #e8f5e8; color: #2e7d32; }
+.status-paye { background: #e3f2fd; color: #1565c0; }
+.status-annule { background: #ffebee; color: #c62828; }
+
+
+
+/* Stock Indicators */
+.stock-indicator {
+    font-weight: 600;
+}
+
+.stock-ok { color: var(--success); }
+.stock-alerte { color: var(--primary); }
+
+/* Search & Filter */
+.search-box {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+/* --- NOUVEAUX STYLES POUR LE FORMULAIRE D'AJOUT AU PANIER (V2 - Deux Lignes) --- */
+
+.form-ajout-panier {
+    display: flex;
+    flex-direction: column; 
+    gap: 15px; 
+    /* Récupère les styles de la carte (catalogue) */
+    background: var(--card-bg);
+    color: var(--text-dark);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-top: 0; /* S'assurer qu'il n'y a pas de marge par défaut */
+}
+
+.form-row-single {
+    display: flex;
+    gap: 15px; 
+    align-items: flex-end; /* Align tous les éléments sur le bas */
+}
+
+/* Styles pour les deux lignes (top et bottom) */
+.form-row-top, 
+.form-row-bottom {
+    display: flex;
+    gap: 20px; /* Espace entre les éléments de la ligne */
+    align-items: flex-end; /* Aligne les éléments sur le bas (utile pour le bouton) */
+}
+
+/* --- Contrôle des largeurs sur la Ligne 1 (Top) --- */
+.form-group-item {
+    flex: 3; /* Le sélecteur de service prend 3 parts (plus d'espace) */
+    min-width: 250px;
+}
+
+.form-group-qty {
+    flex: 0 0 100px; /* La quantité prend 1 part (moins d'espace) */
+    
+}
+/* 3. Prix Négocié (fixe, moyenne) */
+.form-group-price-negocie {
+    flex: 0 0 150px;
+}
+
+/* 4. Bouton Ajouter (fixe, petit) */
+.form-action-btn-single {
+    flex: 0 0 auto; 
+}
+
+/* --- Contrôle des largeurs sur la Ligne 2 (Bottom) --- */
+.form-group-price {
+    flex: 1; /* Le prix négocié prend l'espace restant */
+    max-width: 250px; /* Limiter sa taille pour laisser de la place au bouton */
+}
+
+.form-action-btn {
+    /* Le conteneur du bouton prend l'espace restant et aligne le bouton lui-même */
+    flex-grow: 1; 
+    display: flex;
+    justify-content: flex-end; /* ALIGNE LE BOUTON À L'EXTRÊME DROITE */
+}
+
+/* Assurer que tous les inputs/selects prennent 100% de leur groupe parent (form-group-*) */
+.form-ajout-panier input, 
+.form-ajout-panier select {
+    width: 100%;
+    margin-bottom: 0; /* Retirer la marge par défaut des inputs pour le Flexbox */
+    padding: 1rem 1.5rem; /* Copie de style_login.css */
+    
+    border-radius: var(--border-radius-lg, 12px); /* Utilise la variable du login ou 12px par défaut */
+    border: 1px solid var(--light-gray, #e0e0e0); /* Copie de style_login.css */
+    background: var(--extra-light-gray, #f7f7f7); /* Copie de style_login.css */
+    box-shadow: var(--input-shadow-lg, 0 5px 15px rgba(0, 0, 0, 0.1)); /* Copie de style_login.css */
+    
+    font-size: 1rem;
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+    
+    margin-bottom: 1rem;
+}
+
+/* Responsive pour le formulaire (reviens à l'empilement sur petits écrans) */
+@media (max-width: 900px) {
+    .form-row-single {
+        flex-direction: column; 
+        align-items: stretch;
+    }
+
+    .form-group-item,
+    .form-group-qty,
+    .form-group-price-negocie,
+    .form-action-btn-single {
+        flex: auto;
+        min-width: 100%;
+        width: 100%;
+    }
+    .form-action-btn-single button {
+        width: 100%;
+    }
+}
+/* Règle pour que le bouton ne prenne que la place nécessaire (aligné à droite) */
+.form-action-btn button {
+    width: auto; 
+}
+
+/* Responsive pour les petits écrans */
+@media (max-width: 768px) {
+    .form-row-top, 
+    .form-row-bottom {
+        flex-direction: column; /* Empilement vertical des éléments */
+        align-items: stretch; /* Les éléments prennent toute la largeur */
+    }
+
+    .form-group-item,
+    .form-group-qty,
+    .form-group-price,
+    .form-action-btn {
+        flex: auto;
+        max-width: 100%; /* Reprennent toute la largeur disponible */
+    }
+    
+    .form-action-btn {
+        justify-content: stretch; /* Le bouton prend toute la largeur */
+    }
+    .form-action-btn button {
+        width: 100%;
+    }
+}
+
+/* =====================================================================
+ * --- B. MISE À JOUR DES BOUTONS DU PANIER (+, -, X) ---
+ * ===================================================================== */
+
+/* Style de base pour les boutons de modification de quantité (+ et -) */
+.btn-panier-mod {
+    /* Style de base hérité... */
+    display: inline-block;
+    width: 25px; 
+    height: 25px;
+    line-height: 25px;
+    text-align: center;
+    border-radius: var(--border-radius) !important; /* Rendre carré (écrase le 50% précédent) */
+    background: var(--light); /* Couleur de fond plus discrète (gris clair) */
+    color: var(--secondary) !important; /* Texte gris foncé */
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.1em;
+    margin: 0 2px; /* Espacement réduit */
+    border: 1px solid var(--light);
+}
+
+.btn-panier-mod:hover {
+    background: var(--light); /* Maintient une couleur discrète */
+    border-color: var(--primary); /* Ligne de couleur au survol */
+    transform: none;
+}
+
+/* Style spécifique pour le bouton de suppression (X) - Maintenant une simple icône */
+.btn-panier-remove {
+    display: inline-block;
+    width: 30px; 
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    border-radius: var(--border-radius); 
+    background: none !important; /* Retirer le fond coloré */
+    color: var(--primary) !important; /* Utiliser la couleur primaire (rouge) pour le 'X' */
+    font-weight: 900; /* Plus gras pour l'icône */
+    text-decoration: none;
+    font-size: 1.5em; 
+    transition: color 0.2s ease;
+    border: none;
+}
+
+.btn-panier-remove:hover {
+    background: none;
+    color: var(--danger) !important; /* Assombrissement léger */
+}
+
+/* Ajustement de la cellule de Quantité pour un meilleur alignement */
+.panier-qte-cell {
+    /* Assure que les boutons sont centrés dans la cellule */
+    text-align: center !important; 
+    vertical-align: middle;
+}
+/* =====================================================================
+ * --- A. AMÉLIORATION DE LA TABLE DU PANIER ---
+ * ===================================================================== */
+
+/* Assurer que la table prend toute la largeur de son conteneur parent */
+.panier table {
+    table-layout: fixed; /* Fixe la largeur des colonnes */
+    width: 100%;
+}
+/* C'est le corps de la table qui doit défiler */
+.panier tbody {
+    display: block; /* Permet d'appliquer height et overflow */
+    max-height: 200px; /* HAUTEUR MAXIMALE: à ajuster pour 4 lignes */
+    /* (Environ 4 lignes de 50px de hauteur totale pour la ligne = 200px) */
+    overflow-y: auto; /* Active le défilement vertical si le contenu dépasse */
+}
+
+/* L'en-tête de la table doit être retiré du flux de défilement */
+.panier thead {
+    display: table-header-group; /* S'assure qu'il est bien l'en-tête */
+    width: 100%;
+}
+
+/* Pour que les entêtes restent alignés avec le contenu qui défile */
+.panier thead, .panier tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* Définition des largeurs des colonnes du Panier */
+.panier th:nth-child(1), .panier td:nth-child(1) { 
+    width: auto; /* Nom de l'item: prend l'espace restant */
+    text-align: left;
+}
+.panier th:nth-child(2), .panier td:nth-child(2) { 
+    width: 120px; /* Colonne Quantité (Qte + Boutons) */
+    text-align: center;
+}
+.panier th:nth-child(3), .panier td:nth-child(3) { 
+    width: 100px; /* Colonne Prix */
+    text-align: right; /* Aligner le prix à droite */
+}
+.panier th:nth-child(4), .panier td:nth-child(4) { 
+    width: 50px; /* Colonne de l'icône Retirer (X) */
+    text-align: center;
+}
+/* Aligner le contenu du total de l'item à droite */
+.panier td:nth-child(3) {
+    text-align: right !important;
+}
+.form-action-right {
+    display: flex;
+    justify-content: flex-end; /* ALIGNE LE BOUTON À DROITE */
+    margin-top: 10px; /* Espace au-dessus du bouton */
+}
+
+.form-recherche {
+    display: flex;
+    gap: 1rem;
+    align-items: end;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.form-recherche .filter-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-shrink: 1;
+}
+.form-recherche .action-right {
+    flex-shrink: 0;
+}
+.button-primary.action-cost {
+    background: var(--accent); /* Utilise la couleur accent pour le différencier */
+    color: white;
+}
+.button-primary.action-cost:hover {
+    background: #f57c00;
+}
+
+.button-accent-action {
+    background: var(--accent);
+    color: white;
+    white-space: nowrap;
+}
+
+.button-accent-action:hover {
+    background: #f57c00;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* =====================================================================
+ * --- NOUVEAU: Disposition Tableau des Dépenses & Graphique Services ---
+ * ===================================================================== */
+ .report-details-grid {
+    display: grid;
+    /* Deux colonnes de taille égale (1fr) sur grand écran */
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 2rem;
+}
+
+/* Style de la carte conteneur pour le graphique */
+.revenue-analysis-container {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    /* Petite touche pour différencier l'analyse de revenu */
+    border-left: 4px solid var(--success); 
+}
+
+/* Styles du Graphique à Barres Horizontal */
+.bar-chart-container {
+    margin-top: 1.5rem;
+}
+
+.bar-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.service-name {
+    font-weight: 500;
+    /* color: var(--secondary); */
+    margin-bottom: 0.25rem;
+}
+
+.bar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 25px; /* Hauteur de la barre */
+    background: var(--light); /* Fond derrière la barre */
+    border-radius: 4px;
+    position: relative;
+    padding-right: 70px; /* Espace pour le montant */
+}
+
+.bar-revenue {
+    height: 100%;
+    background: var(--success); /* Couleur de la barre de revenu */
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.bar-value {
+    position: absolute;
+    right: 0.5rem;
+    color: var(--dark);
+    font-size: 0.9rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Responsive pour le nouveau grid */
+@media (max-width: 1024px) {
+    .report-details-grid {
+        /* Empilement vertical sur les écrans plus petits */
+        grid-template-columns: 1fr; 
+    }
+}
+/* Indicators */
+.indicateurs-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+/* --- STYLES DE CLÔTURE JOURNALIÈRE ---
+  ===================================================================== */
+
+/* Conteneur principal qui aligne le total général et les détails côte à côte */
+.rapport-synthèse-container {
+    display: flex;
+    gap: 20px; /* Espace entre les deux grands blocs */
+    align-items: flex-start; /* Aligne les conteneurs en haut */
+    margin-bottom: 30px;
+}
+
+.indicateur {
+    flex: 1; /* Prend une part de l'espace disponible */
+    padding: 20px;
+    border: 1px solid var(--light);
+    background: var(--card-bg);
+    color: var(--text-dark);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    border-top: 4px solid var(--primary);
+}
+
+.indicateur h3 {
+    /* color: var(--secondary); */
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.indicateur p {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.positif { color: var(--success); }
+.negatif { color: var(--primary); }
+
+/* Payment Details */
+.paiement-detail-container {
+    flex: 2; /* Prend deux parts d'espace (plus large que le total général) */
+    padding: 20px;
+    border: 1px solid var(--light);
+    border-radius: 8px;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+}
+
+
+.paiement-box {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    border: 1px solid var(--light);
+}
+
+/* Alerts */
+.alerte-stock-container {
+    background: #ffebee;
+    border: 1px solid var(--primary-light);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+.alerte-stock-container h2 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+/* Messages */
+.message-container {
+    position: fixed;
+    top: 80px;
+    right: 2rem;
+    z-index: 900;
+    padding-top: 20px; /* Ajoute de l'espace au-dessus des messages */
+    width: 100%;
+    margin: 0 auto;
+}
+
+.flashes {
+    list-style: none;
+    text-align: center;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.flashes li {
+    display: inline-block;
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 0.5rem;
+    box-shadow: var(--shadow-lg);
+    font-weight: 500;
+    /* Transition pour l'animation de disparition */
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out; 
+    opacity: 1; /* Par défaut visible */
+    transform: translateY(0);
+}
+.flashes li.success {
+    background-color: var(--success);
+    color: var(--text-light); /* Texte blanc */
+    
+}
+/* CLASSE CLÉ pour la disparition */
+.flashes li.fade-out {
+    opacity: 0; /* Fait disparaître la transparence */
+    transform: translateY(-20px); /* Fait remonter légèrement le message pendant qu'il disparaît */
+}
+
+.success { background: var(--success); color: white; }
+.danger { background: var(--primary); color: white; }
+.warning { background: var(--warning); color: white; }
+.info { background: var(--secondary); color: white; }
+
+/* Login 
+.login-box {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    max-width: 400px;
+    margin: 5rem auto;
+}
+*/
+/* Responsive */
+@media (max-width: 1024px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .profit-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .header-menu {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .header-menu nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-content-pos {
+        padding: 1rem;
+    }
+    
+    .profit-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-recherche {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .form-recherche .filter-group {
+        width: 100%; /* Le groupe de filtres prend toute la largeur */
+        justify-content: space-between; /* Pour bien espacer "Période:" et les select/bouton */
+    }
+    
+    .form-recherche .action-right {
+        width: 100%; /* Le bouton d'action prend toute la largeur */
+        margin-top: 1rem; /* Ajout d'une marge pour séparer du filtre */
+    }
+
+    /* Optionnel : Rendre le bouton "Afficher" plus petit */
+    .form-recherche .filter-group button {
+        flex-shrink: 0;
+    }
+    
+    .quick-actions {
+        flex-direction: column;
+    }
+
+}
+/* =====================================================================
+ * --- C. Layout / Grilles ---
+ * ===================================================================== */
+
+/* Conteneur principal pour les pages de gestion (Stock, Services) */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Formulaire à gauche (1/3), Liste à droite (2/3) */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Styles pour les boîtes de formulaire et de liste */
+.form-box, .liste-box {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+/* =====================================================================
+ * --- D. Indicateurs / Rapports ---
+ * ===================================================================== */
+
+.indicateurs-container {
+    display: grid;
+    /* 4 colonnes sur grand écran */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.indicateur {
+    background: white;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    border-left: 5px solid var(--primary); /* Ligne de couleur pour le style */
+}
+
+.indicateur h3 {
+    font-size: 1.1em;
+    color: var(--secondary);
+    margin-bottom: 5px;
+}
+
+.indicateur p {
+    font-size: 2em;
+    font-weight: bold;
+    margin-top: 0;
+}
+
+/* Styles de couleurs pour les résultats */
+.positif { color: var(--success); }
+.negatif { color: var(--primary-dark); }
+.neutre { color: var(--accent); }
+
+/* Rapports - Détail des Paiements (Clôture) */
+.paiement-detail-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.paiement-box {
+    background: var(--light);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    flex: 1; /* Chaque boîte prend de la place */
+    min-width: 150px; /* Taille minimale pour éviter un trop petit affichage */
+    text-align: center;
+}
+
+
+/* Styles à ajouter à ton CSS (ou temporairement dans index.html) */
+
+.main-content-flex {
+    display: flex; /* Active Flexbox pour la disposition horizontale */
+    gap: 20px;     /* Espace entre les deux colonnes (Catalogue et Panier) */
+    width: 100%;
+    max-width: 1400px; /* Limite la largeur maximale pour un meilleur rendu sur grand écran */
+    margin: 20px auto;
+}
+
+.catalogue {
+    /* Le catalogue prend plus de place (ex: 65% de la largeur) */
+    flex: 2; /* Ou flex-basis: 65%; */
+    min-width: 500px;
+    padding: 20px;
+    background-color: white; /* Assure-toi que les couleurs de fond sont bonnes */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.panier-colonne {
+    /* La colonne du panier prend moins de place (ex: 35% de la largeur) */
+    flex: 1; /* Ou flex-basis: 35%; */
+    min-width: 300px;
+    display: flex;
+    flex-direction: column; /* Pour que Panier et Paiement s'empilent verticalement */
+    gap: 20px;
+}
+
+.panier, .panier-total-zone {
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+/* =====================================================================
+ * --- C. MISE À JOUR DU FORMULAIRE DE FACTURATION/PAIEMENT ---
+ * ===================================================================== */
+
+ .panier-total-zone {
+    /* ... Autres styles (padding, shadow) sont conservés ... */
+    
+    /* Le total et le formulaire doivent s'empiler */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Style pour la ligne du total à facturer (Mieux alignée) */
+.panier-total-zone .total-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1em;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--light); /* Séparateur */
+}
+
+/* Nouveau conteneur pour les inputs en ligne (Nom Client, Mode Paiement, Montant Payé) */
+.paiement-input-grid {
+    display: grid;
+    /* Trois colonnes de taille égale */
+    grid-template-columns: 1fr 1fr 1fr; 
+    gap: 20px;
+    margin-bottom: 15px;
+    align-items: flex-start; /* Aligne le haut des éléments */
+}
+
+/* Les groupes de formulaires à l'intérieur du grid */
+.paiement-input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* S'assurer que les inputs et selects prennent 100% de la place dans leur groupe */
+.panier-total-zone input, 
+.panier-total-zone select {
+    width: 100% !important; 
+    padding: 1rem 1.5rem; /* Copie de style_login.css */
+    
+    border-radius: var(--border-radius-lg, 12px); /* Utilise la variable du login ou 12px par défaut */
+    border: 1px solid var(--light-gray, #e0e0e0); /* Copie de style_login.css */
+    background: var(--extra-light-gray, #f7f7f7); /* Copie de style_login.css */
+    box-shadow: var(--input-shadow-lg, 0 5px 15px rgba(0, 0, 0, 0.1)); /* Copie de style_login.css */
+    
+    font-size: 1rem;
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+    
+    margin-bottom: 1rem;
+}
+
+/* Aligner les boutons Valider/Annuler en ligne */
+.paiement-action-buttons {
+    display: flex;
+    gap: 10px; 
+    margin-top: 15px; 
+    flex-wrap: wrap;
+}
+
+/* Rendre les boutons plus flexibles pour occuper l'espace */
+.paiement-action-buttons .button-primary,
+.paiement-action-buttons .button-danger {
+    flex-grow: 1; /* Permet aux boutons de prendre la largeur restante */
+    width: auto !important; /* Annule le width: 100% précédent */
+    font-size: 1em !important; 
+    padding: 12px 15px !important;
+}
+
+/* Responsive pour la zone de facturation */
+@media (max-width: 900px) {
+    .paiement-input-grid {
+        /* Empilement des champs sur une seule colonne */
+        grid-template-columns: 1fr; 
+    }
+}
+
+/* 1. Conteneur principal pour la disposition Menu Latéral + Contenu */
+/* Ceci prendra tout l'espace vertical sous la barre supérieure */
+.main-page-wrapper {
+    display: flex; /* Active la disposition côte à côte */
+    flex-grow: 1; /* Permet de prendre tout l'espace vertical restant sous le header */
+    width: 100%;
+    min-height: calc(100vh - 50px); /* Assure que le wrapper descend jusqu'en bas (ajuster 50px si la hauteur du header est différente) */
+}
+
+/* 2. Style de la Barre Latérale */
+.sidebar-menu {
+    width: 200px; /* Largeur de la barre latérale */
+    background-color: var(--secondary); /*  Couleur de fond sombre pour le menu (à ajuster) */
+    flex-shrink: 0; /* Empêche le menu de rétrécir */
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column; /* Pour empiler les liens verticalement */
+    position: relative; 
+    z-index: 1000;
+}
+
+/* 3. Style des Liens dans la Barre Latérale */
+.sidebar-menu a {
+    padding: 15px 20px;
+    color: white; /* Couleur du texte dans le menu */
+    text-decoration: none;
+    display: block; /* Pour que chaque lien occupe toute la largeur */
+    border-bottom: 1px solid #444; /* Séparateur */
+}
+
+.sidebar-menu a:hover {
+    background-color: var(--primary); /* Couleur de survol (Rouge de ta barre supérieure) */
+}
+
+/* 4. Conteneur du Contenu (Messages + Main) */
+.content-and-messages {
+    flex-grow: 1; /* Prend tout l'espace restant à droite du menu */
+    padding: 0 20px; /* Ajoute un padding horizontal pour le contenu */
+}
+
+.page-content-pos {
+    padding: 20px 0; /* Padding vertical pour le contenu */
+}
+
+/* OPTIONNEL: Ajustement des liens de la barre supérieure */
+.header-menu nav a {
+    /* Écrase le style des liens de la sidebar pour ceux du haut */
+    color: white !important;
+    padding: 10px !important;
+    margin-left: 10px;
+    /* Conserver les autres styles si nécessaire */
+}
+
+/* =====================================================================
+ * --- NOUVEAU: Styles pour la Page de Connexion (Login Page) ---
+ * ===================================================================== */
+
+/* Conteneur principal qui prend toute la hauteur de la fenêtre */
+.login-container-split {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* La section de gauche (Couleur dominante) */
+.login-split-left {
+    background: var(--secondary); /* Utilisation du noir/gris foncé */
+    color: var(--text-light); /* Texte en blanc */
+    flex: 1; /* Prend 50% de l'espace sur grand écran */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Texte de bienvenue */
+.login-split-left-content {
+    z-index: 10;
+    text-align: left;
+    max-width: 400px;
+}
+
+.login-split-left-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.login-split-left-content p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Ajout d'une touche abstraite (similaire à votre image) */
+.login-abstract-shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* La section de droite (Formulaire) */
+.login-split-right {
+    flex: 1; /* Prend 50% de l'espace sur grand écran */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    padding: 2rem;
+}
+
+/* Ajustement de la boîte de formulaire existante pour le nouveau contexte */
+.login-box {
+    max-width: 400px; /* Taille maximale du formulaire */
+    width: 100%;
+    padding: 0; /* Retirer le padding/shadow du style précédent */
+    box-shadow: none;
+    margin: 0;
+}
+
+.login-box h1 {
+    color: var(--secondary);
+    font-size: 2.5rem;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+/* Style spécifique pour le bouton de connexion (utiliser le primaire) */
+.login-box_button {
+    /* Utilise les styles de base des boutons */
+    /*@extend .button-primary;  Si votre système supporte les extensions */
+    /* Sinon, répéter les styles de .button-primary */
+    width: 100%;
+    margin-top: 1rem;
+    background: var(--primary);
+    color: white;
+}
+
+/* Styles pour les champs de saisie de la page de connexion */
+.login-input-group {
+    margin-bottom: 1.5rem; /* Espace vertical entre les champs */
+}
+
+.login-box label {
+    /* Style du label pour correspondre à l'image */
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--secondary);
+    margin-bottom: 0.25rem;
+}
+
+.login-box input {
+    /* Suppression des bordures et ajout d'une bordure basse */
+    border: none;
+    border-bottom: 1px solid #ddd; /* Ligne fine sous le champ */
+    padding: 0.5rem 0; /* Plus de padding vertical */
+    border-radius: 0; /* Suppression du border-radius */
+    margin-bottom: 0; /* Géré par .login-input-group */
+}
+
+.login-box input:focus {
+    /* Ligne de focalisation plus discrète */
+    border-color: var(--primary);
+    box-shadow: none; /* Retirer la shadow de focus */
+}
+
+/* Style pour le lien "mot de passe oublié" */
+.forgot-password {
+    text-align: right;
+    margin-top: -1rem; /* Remonter légèrement le lien sous le champ */
+    margin-bottom: 1.5rem;
+}
+
+.forgot-password a {
+    color: var(--primary);
+    font-size: 0.8rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.login-box_button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Styles pour le lien "Créer un compte" */
+.login-footer-links {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.login-footer-links a {
+    color: var(--primary); /* Utilisation du rouge vif pour le lien */
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Responsive pour les petits écrans */
+@media (max-width: 850px) {
+    .login-container-split {
+        flex-direction: column; /* Empilement vertical */
+    }
+
+    .login-split-left {
+        min-height: 250px; /* Hauteur minimale pour la partie supérieure */
+        padding: 2rem;
+    }
+}
+
+.caisse-area {
+    display: flex; /* Active la disposition en ligne */
+    gap: 30px;     
+    align-items: flex-start;
+}
+
+.caisse-left-column {
+    flex: 1; 
+    flex-basis: 70%; 
+    min-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px; 
+}
+
+.catalogue {
+    flex-basis: 40%;
+    min-width: 350px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1200px) {
+    .caisse-area {
+        flex-direction: column; 
+    }
+    .catalogue, .caisse-left-column {
+        min-width: 100%;
+        max-width: 100%;
+        flex-basis: auto;
+    }
+}

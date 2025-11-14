@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Logiciel de Caisse{% endblock title %}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    
+    {% block extra_styles %}{% endblock extra_styles %}
+</head>
+
+{% block scripts %}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ... Votre code existant pour le thème clair/sombre ...
+            const root = document.documentElement; 
+            const toggleButton = document.getElementById('theme-toggle');
+            const themeIcon = toggleButton ? toggleButton.querySelector('.theme-icon') : null;
+
+            if (toggleButton && themeIcon) {
+                // 1. Lire la préférence stockée au chargement
+                const storedTheme = localStorage.getItem('theme');
+
+                function setInitialTheme() {
+                    if (storedTheme === 'dark') {
+                        root.classList.add('dark-mode');
+                        themeIcon.textContent = '☀️'; // Icône jour
+                    } else {
+                        root.classList.remove('dark-mode');
+                        themeIcon.textContent = '🌙'; // Icône nuit
+                    }
+                }
+                
+                setInitialTheme();
+
+                // 2. Écouter le clic pour basculer
+                toggleButton.addEventListener('click', () => {
+                    if (root.classList.contains('dark-mode')) {
+                        root.classList.remove('dark-mode');
+                        themeIcon.textContent = '🌙'; // Icône nuit
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        root.classList.add('dark-mode');
+                        themeIcon.textContent = '☀️'; // Icône jour
+                        localStorage.setItem('theme', 'dark');
+                    }
+                });
+            }
+            
+            // ==========================================================
+            // CODE AJOUTÉ : Disparition automatique des messages flash
+            // ==========================================================
+            
+            const flashMessages = document.querySelectorAll('.message-container .flashes li');
+            
+            flashMessages.forEach(message => {
+                // Ajoute une classe pour l'animation de disparition
+                setTimeout(() => {
+                    message.classList.add('fade-out');
+                    // Supprime l'élément du DOM après la fin de l'animation
+                    setTimeout(() => {
+                        message.remove();
+                    }, 500); // 500ms doit correspondre à la durée de l'animation CSS
+                }, 2000); // Temps d'attente avant le début de la disparition (2 secondes)
+            });
+
+        });
+    </script>
+{% endblock scripts %}
+
+<body>
+    <div class="header-menu">
+        <H1><a href="{{ url_for('index') }}" class="nav-link">OLICASH</a></H1>
+        <nav class="top-nav-links"> 
+            <p  >🧾 Connecté en tant que: <b>{{ session.identifiant or 'Invité' }}</b> ({{ session.role or 'N/A' }})</p>
+            <button id="theme-toggle" class="nav-link-manager" title="Changer de thème" style="margin-right: 1rem;">
+                <span class="theme-icon">🌙</span> </button>
+
+            {% if 'identifiant' in session %}
+                <a href="{{ url_for('logout') }}" class="nav-link-danger">Déconnexion</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="nav-link-manager">Connexion</a>
+            {% endif %}
+        </nav>
+    </div>
+
+    <div class="main-page-wrapper">
+        
+        <nav class="sidebar-menu" style="position: relative; z-index: 1000;" >
+            
+           
+
+            {% if session.role == 'Manager' %}
+               
+                <a href="{{ url_for('rapports_financiers') }}" class="nav-link-manager">📊 Tableau de bord</a>
+                <a href="{{ url_for('historique_transactions') }}" class="nav-link">📜 Historique</a>
+                <!-- <a href="{{ url_for('gestion_machines') }}" class="nav-link-manager">🖨️ Machines</a>-->
+                <a href="{{ url_for('gestion_services') }}" class="nav-link-manager">🔧 Services</a>
+                <a href="{{ url_for('gestion_stock') }}" class="nav-link-manager">📦 Stock</a>
+                <a href="{{ url_for('enregistrer_depense') }}" class="nav-link-manager">💵 Coûts</a>
+            {% endif %}
+            <a href="{{ url_for('index') }}" class="nav-link-manager"> 💰 Caisse </a>
+            <a href="{{ url_for('gestion_commandes') }}" class="nav-link">📋 Commandes</a>
+            <a href="{{ url_for('cloture_journaliere') }}" class="nav-link-manager"> 📅 Etat Ventes</a>
+            
+           
+           
+        </nav>
+        
+        <div class="content-and-messages"> 
+            
+            <div class="message-container">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <ul class="flashes">
+                        {% for category, message in messages %}
+                            <li class="{{ category }}">{{ message }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <main class="page-content-pos">
+                {% block content %}
+                {% endblock content %}
+            </main>
+            
+        </div>
+        
+    </div> <footer>
+        {% block footer %}{% endblock footer %}
+    </footer>
+</body>
+</html>

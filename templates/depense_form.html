@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Enregistrer une Dépense{% endblock title %}
+
+{% block content %}
+    
+    
+    <div class="form-box" style="max-width: 600px;">
+        <h1>💵 Enregistrer un Coût Opérationnel</h1>
+        <br/>
+
+        <form method="POST" action="{{ url_for('enregistrer_depense') }}">
+            
+            <label for="date_depense">Date de la Dépense:</label>
+            <input type="date" id="date_depense" name="date_depense" value="{{ today }}" required>
+
+            <label for="montant">Montant (F CFA):</label>
+            <input type="number" step="0.01" id="montant" name="montant" required>
+
+            <label for="description">Description Détaillée:</label>
+            <input type="text" id="description" name="description" placeholder="Ex: Achat cartouche encre noire HP" required>
+
+            <label for="categorie">Catégorie:</label>
+            <select id="categorie" name="categorie" required>
+                {% for cat in categories %}
+                    <option value="{{ cat }}">{{ cat }}</option>
+                {% endfor %}
+            </select>
+            <div class="button-group">
+                <a href="{{ url_for('rapports_financiers') }}" class="button-secondary">
+                    ← Annuler
+                 </a>
+                
+                <button type="submit" class="button-primary">💾 Enregistrer</button>
+            </div>
+        </form>
+    </div>
+{% endblock content %}

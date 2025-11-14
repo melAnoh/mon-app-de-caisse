@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Détail Transaction #{{ transaction.id }}{% endblock title %}
+
+{% block extra_styles %}
+    <style>
+        /* Styles spécifiques au rendu "reçu papier" */
+        body { font-family: monospace; font-size: 14px; line-height: 1.5; }
+        .page-content { padding: 0 !important; } /* On retire le padding du main pour le reçu */
+        .reçu-box { max-width: 400px; margin: 0 auto; border: 1px solid black; padding: 10px; }
+        .reçu-header { text-align: center; font-weight: bold; margin-bottom: 10px; }
+        table.detail { width: 100%; border-collapse: collapse; margin-top: 5px; }
+        table.detail td { padding: 2px 0; border: none; }
+        
+        @media print {
+            body { padding: 0; }
+            .header-menu, .action-bar { display: none; }
+            .reçu-box { border: none; padding: 0; }
+        }
+    </style>
+{% endblock extra_styles %}
+
+{% block content %}
+    <div class="action-bar">
+        <a href="{{ url_for('historique_transactions') }}">← Retour à l'Historique</a>
+        
+        <button onclick="window.print()" class="button-primary" style="margin-left: 15px;">🖨️ Imprimer le Reçu</button>
+        
+        {% if session.role == 'Manager' and transaction.statut == 'Valide' %}
+            <form method="POST" action="{{ url_for('annuler_transaction', transaction_id=transaction.id) }}" style="display: inline;">
+                <button type="submit" 
+                        onclick="return confirm('Êtes-vous sûr de vouloir ANNULER la transaction #{{ transaction.id }}? Cette action est irréversible.')"
+                        class="button-danger" style="margin-left: 15px;">
+                    ❌ Annuler la Transaction
+                </button>
+            </form>
+        {% elif transaction.statut != 'Valide' %}
+            <span class="status-indicator-warning"> (Statut: {{ transaction.statut }})</span>
+        {% endif %}
+    </div>
+
+    <div class="reçu-box">
+        <div class="reçu-header">
+            ===========================================<br>
+            |            REÇU DE CAISSE               |<br>
+            ===========================================
+        </div>
+        
+        <p>
+            | Date: {{ transaction.date_transaction }}<br>
+            | Vendeur: {{ transaction.utilisateur }}<br>
+            | ID Transaction: {{ transaction.id }}
+        </p>
+        
+        <table class="detail">
+            <thead>
+                <tr>
+                    <td style="font-weight: bold;">DESCRIPTION</td>
+                    <td style="font-weight: bold; text-align: right;">PRIX</td>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in detail_items %}
+                <tr>
+                    <td>{{ item.nom_item }} (x{{ item.quantite | int }})</td>
+                    <td style="text-align: right;">{{ "{:,.0f}".format(item.prix_total_item) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr><td colspan="2"><hr></td></tr>
+                <tr>
+                    <td style="font-weight: bold;">TOTAL À PAYER:</td>
+                    <td style="font-weight: bold; text-align: right;">{{ "{:,.0f}".format(transaction.total_facture) }} F CFA</td>
+                </tr>
+            </tfoot>
+        </table>
+        
+        <p>
+            | Mode de Paiement: {{ transaction.mode_paiement }}<br>
+            | Montant Reçu: {{ "{:,.0f}".format(transaction.montant_paye) }} F CFA<br>
+            | Monnaie Rendue: {{ "{:,.0f}".format(transaction.monnaie_rendue) }} F CFA
+        </p>
+        
+        <div class="reçu-header">
+            ===========================================<br>
+            Merci de votre visite !
+        </div>
+    </div>
+{% endblock content %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Gestion du Catalogue de Services{% endblock title %}
+
+{% block extra_styles %}
+    <style>
+        /* Styles spécifiques pour le formulaire de modification inline */
+        .modifier-form td { background: #EEE; }
+        .modifier-form form { display: flex; flex-direction: column; gap: 5px; padding: 10px; }
+        .modifier-form input[type="text"], .modifier-form textarea { width: 98%; }
+    </style>
+{% endblock extra_styles %}
+
+{% block content %}
+    
+    <h1>🔧 Gestion du Catalogue de Services</h1>
+
+    <div class="grid-container">
+        
+        <div class="form-box">
+            <h2>Ajouter un Nouveau Service</h2>
+            <form method="POST" action="{{ url_for('gestion_services') }}">
+                <input type="hidden" name="action" value="ajouter">
+                
+                <label for="nom_service_add">Nom du Service:</label>
+                <input type="text" id="nom_service_add" name="nom_service" required>
+                
+                <label for="grille_tarifaire_add">Grille Tarifaire (JSON):</label>
+                <textarea id="grille_tarifaire_add" name="grille_tarifaire" rows="5" required>[{"min": 1, "max": 99999, "prix": 100.0}]</textarea>
+                
+                <button type="submit" class="button-primary">Ajouter Service</button>
+            </form>
+        </div>
+        
+        <div class="liste-box">
+            <h2>Catalogue des Services</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom du Service</th>
+                        <th>Prix de Base (pour 1)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for service in services %}
+                    <tr>
+                        <td>{{ service.id }}</td>
+                        <td>{{ service.nom_service }}</td>
+                        <td>
+                            
+                                {% set grille = service.grille_tarifaire | from_json %}
+                                {% if grille and grille[0] and grille[0].prix is defined %}
+                                    {{ "{:,.0f}".format(grille[0].prix) }} F CFA
+                                {% else %}
+                                    Prix Indéfini
+                                {% endif %}
+                            
+                        </td>
+                        <td style="display: flex; gap: 10px;">
+                            <button onclick="document.getElementById('form-mod-{{ service.id }}').style.display='table-row'" class="button-primary" style="padding: 5px 10px; width: auto;">Modifier</button>
+                            <form method="POST" action="{{ url_for('gestion_services') }}" style="display: inline;">
+                                <input type="hidden" name="action" value="supprimer">
+                                <input type="hidden" name="service_id" value="{{ service.id }}">
+                                <button type="submit" onclick="return confirm('Êtes-vous sûr de vouloir supprimer {{ service.nom_service }} ?')" class="button-danger" style="padding: 5px 10px; width: auto;">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr class="modifier-form" id="form-mod-{{ service.id }}" style="display: none;">
+                        <td colspan="4">
+                            <form method="POST" action="{{ url_for('gestion_services') }}">
+                                <input type="hidden" name="action" value="modifier">
+                                <input type="hidden" name="service_id" value="{{ service.id }}">
+                                <label>Nom:</label>
+                                <input type="text" name="nom_service" value="{{ service.nom_service }}" required>
+                                <label>Grille Tarifaire (JSON):</label>
+                                <textarea name="grille_tarifaire" rows="5" required>{{ service.grille_tarifaire }}</textarea>
+                                <button type="submit" class="button-primary" style="width: auto;">Confirmer Modif.</button>
+                                <button type="button" onclick="document.getElementById('form-mod-{{ service.id }}').style.display = 'none'" class="button-danger" style="width: auto;">Annuler</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">Aucun service n'est enregistré.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock content %}

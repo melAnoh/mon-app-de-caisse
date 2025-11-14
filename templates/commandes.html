@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Suivi des Commandes et Devis{% endblock title %}
+
+{% block content %}
+    
+    <h1>📋 Suivi des Commandes (Travaux en Attente)</h1>
+
+    <div class="grid-container" style="grid-template-columns: 1fr;">
+        
+        <div class="liste-box"> 
+            <h2>Liste des Devis et Commandes en Cours</h2>
+            <table>
+                <thead  >
+                    <tr >
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Client</th>
+                        <th style="text-align: center">Total</th>
+                        <th style="text-align: center">Acompte</th>
+                        <th style="text-align: center">Solde Dû</th>
+                        <th style="text-align: center" >Statut</th>
+                        <th style="text-align: center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cmd in commandes %}
+                    <tr>
+                        <td>{{ cmd.id }}</td>
+                        <td>{{ cmd.date_creation }}</td>
+                        <td>{{ cmd.nom_client }}</td>
+                        <td style="text-align: center;">{{ "{:,.0f}".format(cmd.total_commande) }} F CFA</td>
+                        <td style="text-align: center;">{{ "{:,.0f}".format(cmd.acompte_paye) }} F CFA</td>
+                        <td style="text-align: center;">{{ "{:,.0f}".format(cmd.solde_du) }} F CFA</td>
+                        <td style="text-align: center;">
+                            <span class="status-indicator 
+                                {% if cmd.statut == 'En Attente' %}status-attente
+                                {% elif cmd.statut == 'Terminé' %}status-termine
+                                {% elif cmd.statut == 'Payé/Archivé' %}status-paye
+                                {% elif cmd.statut == 'Annulé' %}status-annule
+                                {% else %}status-default
+                                {% endif %}">
+                                {{ cmd.statut }}
+                            </span>
+                        </td>
+                        <td style="display: flex; gap: 5px; align-items: center; justify-content: center;">
+                            {% if cmd.statut != 'Annulé' and cmd.statut != 'Payé/Archivé' %}
+                                <form method="POST" action="{{ url_for('gestion_commandes') }}" style="display: inline;">
+                                    
+                                    <input type="hidden" name="action" value="charger_commande">
+                                    <input type="hidden" name="commande_id" value="{{ cmd.id }}">
+                                    
+                                    <button type="submit" class="button-encaisser" style="padding: 5px 10px; width: auto; font-size: 0.8em;">
+                                        {% if cmd.solde_du == cmd.total_commande %}
+                                            Payer Total
+                                        {% else %}
+                                            Payer Solde
+                                        {% endif %}
+                                    </button>
+                                </form>
+                            {% endif %}
+                            
+                            {% if cmd.statut == 'Terminé' and cmd.solde_du <= 0 %}
+                                 <span style="color: green; font-weight: bold;">(Acompte Total)</span>
+                            {% endif %}
+                        
+                            {% if cmd.statut != 'Payé/Archivé' and cmd.statut != 'Annulé' %}
+                                <form method="POST" action="{{ url_for('gestion_commandes') }}" style="display: inline; margin-left: 5px;">
+                                    <input type="hidden" name="action" value="annuler">
+                                    <input type="hidden" name="commande_id" value="{{ cmd.id }}">
+                                    <button type="submit" onclick="return confirm('Voulez-vous vraiment annuler cette commande ?')" title="Annuler définitivement la commande" class="button-danger" style="padding: 5px 10px; width: auto; font-size: 0.8em;">❌ Annuler</button>
+                                </form>
+                            {% endif %}
+                            
+                            {% if cmd.statut == 'Annulé' %}
+                                <span style="color: red; font-weight: bold;">ANNULÉE</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8">Aucune commande en cours.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock content %}

@@ -1,0 +1,203 @@
+/* =====================================================================
+ * --- VARIABLES GLOBALES ---
+ * ===================================================================== */
+ *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+ :root {
+    /* Couleurs de votre palette */
+    --primary: #D32F2F;        /* Rouge Principal */
+    --primary-dark: #A52020;
+    --primary-light: #FF6659;
+    --secondary: #212121;      /* Gris foncé/Noir */
+
+    --label-color: #616161; /* Gris foncé pour le label au repos */
+    
+    /* Couleurs de design (Gris et Orange) */
+    --accent1: #f29321;         /* Votre Orange pour "En savoir plus" et Dégradé */
+    --light-gray: #e0e0e0;       
+    --extra-light-gray: #f7f7f7; 
+    
+    /* Variables de fond et de carte basées sur vos couleurs spécifiques */
+    --body-bg-start: #2e2e2d;    /* Arrière-plan Global (Noir/Gris foncé) */
+    --card-bg-start: #141411;    /* Fond de la Section Gauche (Très foncé) */
+    
+    /* Texte */
+    --text-dark: #212121;
+    --text-light: #ffffff;
+    
+    /* Bords et Ombres pour le design du formulaire */
+    --border-radius-lg: 12px; /* Grand rayon pour les inputs et boutons */
+    --input-shadow-lg: 0 5px 15px rgba(0, 0, 0, 0.1);    /* Ombre subtile pour les inputs */
+    --card-shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.3);    /* Ombre forte pour la carte */
+    --button-shadow-lg: 0 10px 25px rgba(211, 47, 47, 0.45); /* Ombre rouge/orange pour le bouton */
+    --input-shadow-focus: inset 0 1px 3px rgba(0, 0, 0, 0.1); 
+}
+
+/* =====================================================================
+ * --- STYLES DE STRUCTURE ET FOND ---
+ * ===================================================================== */
+body {
+    background: var(--body-bg-start);
+    font-family: 'Inter', sans-serif;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* CARTE GLOBALE AVEC OMBRE FORTE et ESPACE BLANC */
+.login-card-wrapper {
+    background: var(--card-bg-start); /* Fond blanc pour l'espace de séparation */
+    border-radius: 16px; 
+    box-shadow: var(--card-shadow-lg); 
+    backdrop-filter: none; 
+    border: none; 
+    display: flex;
+    max-width: 1000px;
+    width: 90%; 
+    overflow: hidden; 
+    padding: 0 10px; /* Espace blanc de séparation */
+}
+
+/* =====================================================================
+ * --- SECTION GAUCHE (DARK) - MARGES RÉTABLIES ---
+ * ===================================================================== */
+.login-card-left {
+    flex: 1;
+    background: var(--card-bg-start); 
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card-left h2, 
+.login-card-left p,
+.login-card-left {
+    color: var(--text-light); 
+}
+
+/* 🚨 CORRECTION : Marges manuelles pour rétablir l'espacement */
+.login-card-left .logo {
+    margin-bottom: 2rem; 
+}
+.login-card-left .logo img {
+    max-width: 100%;
+    height: auto;
+}
+.login-card-left h2 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+.login-card-left p {
+    margin-bottom: 1.5rem; 
+}
+
+/* Bouton "En savoir plus" (Orange) */
+.login-card-left .view-more-button {
+    background: transparent;
+    color: var(--accent1); 
+    border: none;
+    padding: 0.8rem 0;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    align-self: flex-start;
+}
+/* ... (Style de décoration abstraite inchangé) ... */
+
+/* =====================================================================
+ * --- SECTION DROITE (FORMULAIRE) - FLOATING LABELS FINAUX ---
+ * ===================================================================== */
+.login-card-right {
+    flex: 1;
+    background: white;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Conteneur pour le positionnement relatif */
+.login-input-field {
+    position: relative; 
+    margin-bottom: 2rem; 
+}
+
+/* 🚨 CORRECTION : Style de Base des Inputs (Hauteur et Padding Corrigés) */
+.login-input-field input {
+    width: 100%;
+    
+    /* PADDING OPTIMISÉ: Donne une hauteur normale pour centrer le texte initial */
+    padding: 1rem 1.5rem; 
+    
+    border-radius: var(--border-radius-lg); 
+    border: 1px solid var(--light-gray);
+    background: var(--extra-light-gray); 
+    box-shadow: var(--input-shadow-lg); 
+    
+    font-size: 1rem;
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+    /* 🚨 TRÈS IMPORTANT: Masque le placeholder PAR DÉFAUT pour que le label soit visible */
+    /* Assurez-vous d'avoir placeholder=" " ou de retirer l'attribut placeholder dans votre HTML */
+    
+}
+
+/* 🚨 CORRECTION : Style du Label Flottant (Positionnement initial centré) */
+.login-input-field label {
+    position: absolute;
+    left: 1.5rem;
+    /* Position de départ ajustée au centre vertical (1rem de padding haut) */
+    top: 1rem; 
+    
+    color: var(--label-color);
+    font-size: 1rem;
+    font-weight: 500;
+    pointer-events: none; 
+    transition: all 0.2s ease;
+}
+
+/* 🚨 CORRECTION : Mouvement du Label (Position finale) */
+.login-input-field input:focus + label,
+.login-input-field input:not(:placeholder-shown) + label {
+    top: 0.25rem; /* Remonte le label */
+    left: 1rem;
+    font-size: 0.75rem; 
+    color: var(--primary); 
+    
+    /* Ajout d'un fond blanc pour cacher la bordure de l'input sous le label */
+    background: white; 
+    padding: 0 5px;
+    z-index: 2; 
+}
+
+/* Masque le placeholder (au cas où il existe) */
+.login-input-field input::placeholder {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+
+/* Bouton de connexion principal (Dégradé Rouge-Orange et Ombre) */
+.login-submit-button {
+    width: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent1) 100%); 
+    color: var(--text-light); 
+    padding: 1.2rem 1.5rem; 
+    border-radius: var(--border-radius-lg); 
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--button-shadow-lg);
+}
+/* ... (Styles de survol inchangés) ... */

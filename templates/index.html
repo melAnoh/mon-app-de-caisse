@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Caisse - Enregistrement des Ventes{% endblock title %}
+
+{% block content %}
+    {# Conteneur principal de la page #}
+    <div class="page-content-pos">
+        
+        {# Conteneur Flexbox pour la disposition en deux colonnes (Gauche: Panier/Facturation, Droite: Catalogue) #}
+        <div class="caisse-area">
+            
+            {# Colonne de Gauche : Empilement du Formulaire de Sélection et du Panier/Facturation #}
+            <div class="caisse-left-column">
+                
+                <div class="selection-form-zone">
+                    <h1>Sélection des Services et Produits</h1>
+                    
+                    <form method="POST" action="{{ url_for('ajouter_au_panier') }}" class="form-ajout-panier"> 
+                        <input type="hidden" name="action" value="ajouter">
+                        
+                        <div class="form-row-single">
+                            
+                            <div class="form-group-item">
+                                <label for="nom_item">Service/Produit:</label>
+                                <select id="nom_item" name="nom_item" required>
+                                    {# UTILISATION DE LA NOUVELLE VARIABLE FILTRÉE #}
+                                    {% for item in catalogue_complet %}
+                                        <option value="{{ item.id }}">{{ item.nom }} </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            
+                            <div class="form-group-qty">
+                                <label for="quantite">Quantité:</label>
+                                <input type="number" step="1" id="quantite" name="quantite" value="1" min="1" required>
+                            </div>
+                            
+                            <div class="form-group-price-negocie">
+                                <label for="prix_negocie">Prix Négocié (Total):</label>
+                                <input type="number" step="0.01" id="prix_negocie" name="prix_negocie" placeholder="Optionnel">
+                            </div>
+                
+                            <div class="form-action-btn-single">
+                                <button type="submit" class="button-primary">➕ Ajouter</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                {# Le reste du code index.html reste inchangé pour le moment #}
+                
+                <div class="panier-facturation-split">
+                    
+                    <div class="panier">
+                        <h2>🛒 Panier Actuel</h2>
+                        {% if panier %}
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Qté</th>
+                                        <th>Prix</th>
+                                        <th>X</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in panier %}
+                                    <tr>
+                                        <td>{{ item.nom }}</td>
+                                        {# Colonne Quantité avec boutons +/- et la quantité #}
+                                        <td class="panier-qte-cell">
+                                            <a href="{{ url_for('modifier_panier', index=loop.index0, action='diminuer') }}" class="btn-panier-mod">-</a>
+                                            {{ item.quantite }}
+                                            <a href="{{ url_for('modifier_panier', index=loop.index0, action='augmenter') }}" class="btn-panier-mod">+</a>
+                                        </td>
+                                        <td style="text-align: right;">{{ "{:,.0f}".format(item.prix_total_item | default(0)) }}</td>
+                                        <td>
+                                            <a href="{{ url_for('modifier_panier', index=loop.index0, action='retirer') }}" class="btn-panier-remove">&times;</a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <p>Le panier est vide. Ajoutez des services ou produits !</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="panier-total-zone">
+                        <div class="total-line">
+                            <span>TOTAL À FACTURER :</span><br/>
+                            <span style="color: var(--logo-red);"><h4>{{ "{:,.0f}".format(total_facture) }} F CFA</h4></span>
+                        </div>
+                        
+                        <form method="POST" action="{{ url_for('encaisser') }}">
+                            <input type="hidden" name="total_facture" value="{{ total_facture }}">
+                            
+                            {# --- NOUVEAU CONTENEUR POUR LES INPUTS EN LIGNE --- #}
+                            <div class="paiement-input-grid">
+                                
+                                <div class="paiement-input-group">
+                                    <label for="nom_client">Nom du Client (Optionnel) :</label>
+                                    <input type="text" id="nom_client" name="nom_client" placeholder="Client de passage">
+                                </div>
+                                <div class="paiement-input-group">
+                                    <label for="montant_paye">Montant Payé (Reçu) :</label>
+                                    <input type="number" step="1" id="montant_paye" name="montant_paye" value="{{ total_facture | int }}" min="{{ total_facture | int }}" required>
+                                </div>
+                                
+                                <div class="paiement-input-group">
+                                    <label for="mode_paiement">Mode de Paiement :</label>
+                                    <select id="mode_paiement" name="mode_paiement" required>
+                                        <option value="Espèces">Espèces (Cash)</option>
+                                        <option value="Mobile Money">Mobile Money</option>
+                                        <option value="Virement">Virement Bancaire</option>
+                                    </select>
+                                </div>
+                                
+                                
+                                
+                            </div>
+                            {# --- FIN DU NOUVEAU CONTENEUR --- #}
+                            
+                            {# Conteneur pour aligner les boutons Valider/Annuler en ligne #}
+                            <div class="paiement-action-buttons">
+                                <button type="submit" id = "vente" style="background-color: var(--success);" class="button-primary"  {% if not panier %}disabled{% endif %}>
+                                    ✔️ VALIDER LA VENTE (Payer)
+                                </button>
+                                {# 2. BOUTON ENREGISTRER LA COMMANDE (Commande en attente) #}
+                                {# Ceci doit être un bouton séparé qui appelle une autre route/action #}
+                                <button type="submit" formaction="{{ url_for('generer_devis') }}" class="button-primary" {% if not panier %}disabled{% endif %} name="action_vente" value="enregistrer_attente">
+                                    📋 Enregistrer la Commande 
+                                </button>
+                                 <a href="{{ url_for('modifier_panier', index=0, action='vider') }}" class="button-danger">
+                                    ❌ Annuler / Vider le Panier
+                                </a>
+                            </div>
+                            
+                        </form>
+                    </div>
+                </div>
+            </div> 
+            
+            {# Colonne de Droite : Le Catalogue #}
+            <div class="catalogue">
+                <h2>Catalogue des Services et Produits</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Prix Unitaire Base (F CFA)</th>
+                            <th>Stock (Conso.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in catalogue_complet %}
+                        <tr>
+                            <td>{{ item.id }}</td>
+                            <td>{{ item.nom }}</td>
+                            <td style="text-align: right;">{{ "{:,.0f}".format(item.prix_unitaire) }}</td>
+                            <td>{% if item.stock_actuel is not none %}{{ "{:,.0f}".format(item.stock_actuel) }}{% else %}N/A{% endif %}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div> 
+            
+        </div>
+    </div>
+{% endblock content %}
